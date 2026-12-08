@@ -1,0 +1,60 @@
+name: run-live-tests
+
+# The 'live' group calls a real Zammad instance and creates or deletes data there.
+# One cell only, never on forks, never a required check; skips when the secrets are absent.
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  live:
+    if: github.repository == 'codebar-ag/laravel-zammad'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    name: Live - P8.5 - L13.* - prefer-stable
+
+    steps:
+      - name: Check secrets
+        id: secrets
+        env:
+          ZAMMAD_URL: ${{ secrets.ZAMMAD_URL }}
+          ZAMMAD_TOKEN: ${{ secrets.ZAMMAD_TOKEN }}
+        run: |
+          if [ -n "$ZAMMAD_URL" ] && [ -n "$ZAMMAD_TOKEN" ]; then
+            echo "available=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::ZAMMAD_URL or ZAMMAD_TOKEN is not set, skipping the live tests."
+            echo "available=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout code
+        if: steps.secrets.outputs.available == 'true'
+        uses: actions/checkout@v7.0.1
+
+      - name: Setup PHP
+        if: steps.secrets.outputs.available == 'true'
+        uses: shivammathur/setup-php@2.40.0
+        with:
+          php-version: 8.5
+          extensions: dom, curl, libxml, mbstring, zip, pcntl, pdo, sqlite, pdo_sqlite, bcmath, soap, intl, gd, exif, iconv, imagick, fileinfo
+          coverage: none
+
+      - name: Install dependencies
+        if: steps.secrets.outputs.available == 'true'
+        run: composer update --prefer-stable --prefer-dist --no-interaction
+
+      - name: Run live tests
+        if: steps.secrets.outputs.available == 'true'
+        env:
+          ZAMMAD_URL: ${{ secrets.ZAMMAD_URL }}
+          ZAMMAD_TOKEN: ${{ secrets.ZAMMAD_TOKEN }}
+          ZAMMAD_OBJECT_REFERENCE_ERROR_IGNORE: true
+        run: |
+          cp phpunit.xml.dist phpunit.xml
+          composer test-live

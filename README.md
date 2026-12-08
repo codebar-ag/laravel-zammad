@@ -23,11 +23,18 @@ features to manage customer communication.
 
 | Package 	 | PHP 	       | Laravel 	      | Zammad 	 |
 |-----------|-------------|----------------|----------|
+| v14.x     | 8.5         | Laravel 13     | ✅        |
 | v12.0     | ^8.2 - ^8.4 | Laravel 12.0   | ✅        |
 | v11.0     | ^8.2 - ^8.3 | Laravel 11.0   | ✅        |
 | v3.0      | 8.2         | Laravel 10.0   | ✅        |
 | v2.0 	    | 8.1 	       | Laravel 9.0 	  | ✅	       |
 | v1.0 	    | 8.0 	       | Laravel 8.12 	 | ✅        |
+
+### ⬆️ Upgrading to v14
+
+v14 requires PHP 8.5 and Laravel 13; PHP 8.2–8.4 and Laravel 12 are no longer supported.
+The public API is unchanged. The version jumps from v12 straight to v14 to align with the
+other codebar-ag packages; there is no v13 release.
 
 ## ⚙️ Installation
 
@@ -607,24 +614,28 @@ return [
 
 ## 🚧 Testing
 
-Copy your own phpunit.xml-file.
+Run the default test suite. It works offline and never calls a Zammad instance:
+
+```bash
+composer test
+```
+
+The tests in the `live` group call a real Zammad instance and create or delete data there.
+Copy your own phpunit.xml-file and point it at a test instance:
 
 ```bash
 cp phpunit.xml.dist phpunit.xml
 ```
 
-Modify environment variables in the phpunit.xml-file:
-
 ```xml
-
 <env name="ZAMMAD_URL" value="https://domain.zammad.com"/>
 <env name="ZAMMAD_TOKEN" value="token"/>
 ```
 
-Run the tests:
+Then run the live group on purpose:
 
 ```bash
-./vendor/bin/pest
+composer test-live
 ```
 
 ## 📝 Changelog
