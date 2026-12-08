@@ -5,7 +5,7 @@ All notable changes to `laravel-zammad` will be documented in this file.
 ## Unreleased
 
 ### Breaking
-- PHP 8.2–8.4 are no longer supported; PHP 8.5 is required.
+- PHP 8.5 and Laravel 13 are required; older versions are no longer supported.
 
 ### Changed
 - Allow `guzzlehttp/guzzle` ^8 (^7.8 stays supported).
