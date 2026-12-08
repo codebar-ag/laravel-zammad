@@ -2,13 +2,19 @@
 
 All notable changes to `laravel-zammad` will be documented in this file.
 
-## Unreleased
+## v14.0.0 - 2026-12-08
 
 ### Breaking
-- PHP 8.5 and Laravel 13 are required; older versions are no longer supported.
+- PHP 8.5 and Laravel 13 are required; PHP 8.2–8.4 and Laravel 12 are no longer supported.
+- The version jumps from v12 to v14 to align with the other codebar-ag packages; there is no v13 release. The public API is unchanged.
+
+### Fixed
+- `object_reference_error_ignore` is honoured when HTTP retries are enabled.
 
 ### Changed
 - Allow `guzzlehttp/guzzle` ^8 (^7.8 stays supported).
+- Allow `pestphp/pest` ^5 for development.
+- Tests that call a live Zammad instance are in the `live` group: `composer test` runs offline, `composer test-live` runs the live group.
 
 ### 2.0.2beta - 2022-07-07
 
