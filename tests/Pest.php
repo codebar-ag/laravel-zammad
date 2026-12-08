@@ -8,4 +8,3 @@ uses(TestCase::class)->in(__DIR__);
 uses()->beforeEach(function () {
     Event::fake();
 })->in(__DIR__);
-
