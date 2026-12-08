@@ -2,6 +2,11 @@
 
 All notable changes to `laravel-zammad` will be documented in this file.
 
+## Unreleased
+
+### Changed
+- Allow `guzzlehttp/guzzle` ^8 (^7.8 stays supported).
+
 ### 2.0.2beta - 2022-07-07
 
 #### Critical
