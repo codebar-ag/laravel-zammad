@@ -12,7 +12,7 @@ use function PHPUnit\Framework\assertSame;
 it('lists user tokens', function () {
     $tokens = (new Zammad)->userAccesstoken()->list();
     Event::assertDispatched(ZammadResponseLog::class, 1);
-})->group('users');
+})->group('live', 'users');
 
 it('creates a user token', function () {
     $data = [
@@ -22,7 +22,7 @@ it('creates a user token', function () {
     ];
     $token = (new Zammad)->userAccesstoken()->create($data);
     Event::assertDispatched(ZammadResponseLog::class, 1);
-})->group('users');
+})->group('live', 'users');
 
 it('deletes a user token', function () {
     $data = [
@@ -58,4 +58,4 @@ it('deletes a user token', function () {
     assertSame($tokensCountBefore - 1, $tokensCountAfter);
 
     Event::assertDispatched(ZammadResponseLog::class, 4);
-})->group('users');
+})->group('live', 'users');

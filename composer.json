@@ -48,8 +48,9 @@
     },
     "scripts": {
         "analyse": "vendor/bin/phpstan analyse",
-        "test": "vendor/bin/pest --no-coverage",
-        "test-coverage": "vendor/bin/pest --coverage --coverage-html build/coverage --coverage-text=build/coverage.txt --coverage-clover build/logs/clover.xml",
+        "test": "vendor/bin/pest --no-coverage --exclude-group=live",
+        "test-live": "vendor/bin/pest --no-coverage --group=live",
+        "test-coverage": "vendor/bin/pest --exclude-group=live --coverage --coverage-html build/coverage --coverage-text=build/coverage.txt --coverage-clover build/logs/clover.xml",
         "format": "vendor/bin/php-cs-fixer fix --allow-risky=yes"
     },
     "config": {

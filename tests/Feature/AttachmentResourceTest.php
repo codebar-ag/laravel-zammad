@@ -13,4 +13,4 @@ it('can download an attachment', function () {
 
     $this->assertSame(46034, strlen($content));
     Event::assertDispatched(ZammadResponseLog::class, 1);
-})->group('attachments');
+})->group('live', 'attachments');
