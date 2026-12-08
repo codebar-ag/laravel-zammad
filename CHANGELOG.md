@@ -2,6 +2,11 @@
 
 All notable changes to `laravel-zammad` will be documented in this file.
 
+## Unreleased
+
+### Changed
+- PHP 8.6 and later are supported (`require.php` `^8.5`).
+
 ## v14.0.0 - 2026-12-08
 
 ### Breaking
@@ -15,7 +20,6 @@ All notable changes to `laravel-zammad` will be documented in this file.
 - Allow `guzzlehttp/guzzle` ^8 (^7.8 stays supported).
 - Allow `pestphp/pest` ^5 for development.
 - Tests that call a live Zammad instance are in the `live` group: `composer test` runs offline, `composer test-live` runs the live group.
-- PHP 8.6 and later are supported (`require.php` `^8.5`).
 
 ### 2.0.2beta - 2022-07-07
 
