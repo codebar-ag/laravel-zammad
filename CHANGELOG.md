@@ -2,6 +2,11 @@
 
 All notable changes to `laravel-zammad` will be documented in this file.
 
+## Unreleased
+
+### Changed
+- PHP 8.6 and later are supported (`require.php` `^8.5`).
+
 ## v14.0.0 - 2026-12-08
 
 ### Breaking
