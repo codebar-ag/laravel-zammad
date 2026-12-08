@@ -23,6 +23,7 @@ features to manage customer communication.
 
 | Package 	 | PHP 	       | Laravel 	      | Zammad 	 |
 |-----------|-------------|----------------|----------|
+| v13.0     | 8.5         | Laravel 12.0 - 13.0 | ✅        |
 | v12.0     | ^8.2 - ^8.4 | Laravel 12.0   | ✅        |
 | v11.0     | ^8.2 - ^8.3 | Laravel 11.0   | ✅        |
 | v3.0      | 8.2         | Laravel 10.0   | ✅        |
