@@ -2,6 +2,7 @@
 
 use CodebarAg\Zammad\DTO\ObjectAttribute;
 use CodebarAg\Zammad\Events\ZammadResponseLog;
+use CodebarAg\Zammad\Tests\Support\FakeZammad;
 use CodebarAg\Zammad\Zammad;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Event;
@@ -11,7 +12,7 @@ it('lists objects', function () {
     $this->assertInstanceOf(Collection::class, $objects);
     $this->assertTrue($objects->count() > 0);
     Event::assertDispatched(ZammadResponseLog::class, 1);
-})->group('live', 'objects', 'list-objects');
+})->group('api', 'objects', 'list-objects');
 
 it('shows a object', function () {
     $objects = (new Zammad)->object()->list();
@@ -21,7 +22,7 @@ it('shows a object', function () {
     $newObject = (new Zammad)->object()->show($object->id);
     $this->assertSame($object->id, $newObject->id);
     Event::assertDispatched(ZammadResponseLog::class, 2);
-})->group('live', 'objects', 'show-object');
+})->group('api', 'objects', 'show-object');
 
 it('creates a object', function () {
     $objectAttribute = ObjectAttribute::fakeCreateToArray();
@@ -35,7 +36,7 @@ it('creates a object', function () {
     (new Zammad)->object()->delete($object->id);
     (new Zammad)->object()->executeMigrations();
 
-})->group('live', 'objects', 'create-object');
+})->group('api', 'objects', 'create-object');
 
 it('update a object', function () {
     $objectAttribute = ObjectAttribute::fakeCreateToArray();
@@ -71,7 +72,7 @@ it('update a object', function () {
     (new Zammad)->object()->delete($object->id);
     (new Zammad)->object()->executeMigrations();
 
-})->group('live', 'objects', 'update-object');
+})->group('api', 'objects', 'update-object');
 
 it('deletes a object', function () {
     $objectAttribute = ObjectAttribute::fakeCreateToArray();
@@ -80,11 +81,14 @@ it('deletes a object', function () {
 
     (new Zammad)->object()->delete($object->id);
     Event::assertDispatched(ZammadResponseLog::class, 2);
-})->group('live', 'objects');
+})->group('api', 'objects');
 
 // this test is migrating the zammad database which can take up to 30seconds.
 it('execute database migrations', function () {
     (new Zammad)->object()->executeMigrations();
     Event::assertDispatched(ZammadResponseLog::class, 1);
-    sleep(30);
-})->group('live', 'objects');
+
+    if (FakeZammad::live()) {
+        sleep(30);
+    }
+})->group('api', 'objects');

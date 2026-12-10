@@ -17,7 +17,7 @@ it('lists tickets', function () {
     });
 
     Event::assertDispatched(ZammadResponseLog::class, 1);
-})->group('live', 'tickets');
+})->group('api', 'tickets');
 
 it('searches tickets', function () {
     $term = 'fix';
@@ -29,7 +29,7 @@ it('searches tickets', function () {
         $this->assertInstanceOf(Ticket::class, $ticket);
     });
     Event::assertDispatched(ZammadResponseLog::class, 1);
-})->group('live', 'tickets');
+})->group('api', 'tickets');
 
 it('searches tickets with empty result', function () {
     $term = '::this-should-return-null::';
@@ -39,7 +39,7 @@ it('searches tickets with empty result', function () {
     $this->assertInstanceOf(Collection::class, $tickets);
     $this->assertCount(0, $tickets);
     Event::assertDispatched(ZammadResponseLog::class, 1);
-})->group('live', 'tickets');
+})->group('api', 'tickets');
 
 it('shows a ticket', function () {
     $id = 32;
@@ -49,7 +49,7 @@ it('shows a ticket', function () {
     $this->assertInstanceOf(Ticket::class, $ticket);
     $this->assertSame($id, $ticket->id);
     Event::assertDispatched(ZammadResponseLog::class, 1);
-})->group('live', 'tickets');
+})->group('api', 'tickets');
 
 it('shows a ticket with comments', function () {
     $id = 32;
@@ -61,7 +61,7 @@ it('shows a ticket with comments', function () {
     $this->assertInstanceOf(Collection::class, $ticket->comments);
     $this->assertTrue($ticket->comments->count() > 0);
     Event::assertDispatched(ZammadResponseLog::class, 2);
-})->group('live', 'tickets');
+})->group('api', 'tickets');
 
 it('create and delete a ticket', function () {
     $data = [
@@ -87,7 +87,7 @@ it('create and delete a ticket', function () {
 
     (new Zammad)->ticket()->delete($ticket->id);
     Event::assertDispatched(ZammadResponseLog::class, 2);
-})->group('live', 'tickets');
+})->group('api', 'tickets');
 
 it('shows a ticket expanded', function () {
     $id = 32;
@@ -102,7 +102,7 @@ it('shows a ticket expanded', function () {
     $this->assertSame($ticket->id, $ticketExpand->id);
     $this->assertNull($ticket->expanded);
     $this->assertNotNull($ticketExpand->expanded);
-})->group('live', 'tickets', 'expand');
+})->group('api', 'tickets', 'expand');
 
 it('paginates ticket list', function () {
     $users = (new Zammad)->ticket()->paginate(1, 2)->list();
@@ -110,7 +110,7 @@ it('paginates ticket list', function () {
 
     $this->assertNotSame($users, $usersTwo);
 
-})->group('live', 'tickets', 'paginate');
+})->group('api', 'tickets', 'paginate');
 
 it('paginates ticket list with page and perPage methods', function () {
     $tickets = (new Zammad)->ticket()->page(1)->perPage(2)->list();
@@ -118,4 +118,4 @@ it('paginates ticket list with page and perPage methods', function () {
 
     $this->assertNotSame($tickets, $ticketsTwo);
 
-})->group('live', 'tickets', 'paginate');
+})->group('api', 'tickets', 'paginate');

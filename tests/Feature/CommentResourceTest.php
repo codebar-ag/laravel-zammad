@@ -23,7 +23,7 @@ it('does show by ticket', function () {
     });
 
     Event::assertDispatched(ZammadResponseLog::class, 1);
-})->group('live', 'comments');
+})->group('api', 'comments');
 
 it('does show comment', function () {
     $id = 66;
@@ -33,7 +33,7 @@ it('does show comment', function () {
     $this->assertInstanceOf(Comment::class, $comment);
     $this->assertSame($id, $comment->id);
     Event::assertDispatched(ZammadResponseLog::class, 1);
-})->group('live', 'comments');
+})->group('api', 'comments');
 
 it('does create comment', function () {
     $data = [
@@ -66,7 +66,7 @@ it('does create comment', function () {
     Event::assertDispatched(ZammadResponseLog::class, 1);
     (new Zammad)->comment()->delete($comment->id);
     Event::assertDispatched(ZammadResponseLog::class, 2);
-})->group('live', 'comments');
+})->group('api', 'comments');
 
 it('does parse body from comment', function () {
     $comment = (new Zammad)->comment()->show(342);
@@ -83,7 +83,7 @@ it('does parse body from comment', function () {
         'Abgeschieden wohnen sie in Buchstabhausen an der Küste des Semantik, eines großen Sprachozeans.',
         $comment->body_filtered,
     );
-})->group('live', 'comments');
+})->group('api', 'comments');
 
 it('has a from name helper', function () {
     $id = 66;
@@ -94,7 +94,7 @@ it('has a from name helper', function () {
         Str::before(Str::between($comment->from, '"', '"'), '<'),
         $comment->fromName(),
     );
-})->group('live', 'comments', 'helpers');
+})->group('api', 'comments', 'helpers');
 
 it('has a from email helper', function () {
     $id = 66;
@@ -105,4 +105,4 @@ it('has a from email helper', function () {
         Str::between($comment->from, '<', '>'),
         $comment->fromEmail(),
     );
-})->group('live', 'comments', 'helpers');
+})->group('api', 'comments', 'helpers');

@@ -13,7 +13,7 @@ it('show current user', function () {
     $user = (new Zammad)->user()->me();
     $this->assertInstanceOf(User::class, $user);
     Event::assertDispatched(ZammadResponseLog::class, 1);
-})->group('live', 'users');
+})->group('api', 'users');
 
 it('list users', function () {
     $users = (new Zammad)->user()->list();
@@ -24,7 +24,7 @@ it('list users', function () {
     });
 
     Event::assertDispatched(ZammadResponseLog::class, 1);
-})->group('live', 'users', 'list-users');
+})->group('api', 'users', 'list-users');
 
 it('searches a user', function () {
     $users = (new Zammad)->user()->paginate(1, 100)->list();
@@ -37,7 +37,7 @@ it('searches a user', function () {
     $this->assertSame($user->id, $searchedUser->id);
     $this->assertSame($user->email, $searchedUser->email);
     Event::assertDispatched(ZammadResponseLog::class, 2);
-})->group('live', 'users');
+})->group('api', 'users');
 
 it('searches a non existing user', function () {
     $term = 'email:does@not.exist';
@@ -46,7 +46,7 @@ it('searches a non existing user', function () {
 
     $this->assertNull($user);
     Event::assertDispatched(ZammadResponseLog::class, 1);
-})->group('live', 'users');
+})->group('api', 'users');
 
 it('shows a user', function () {
     $users = (new Zammad)->user()->list();
@@ -58,7 +58,7 @@ it('shows a user', function () {
     $this->assertInstanceOf(User::class, $newUser);
     $this->assertSame($user->id, $newUser->id);
     Event::assertDispatched(ZammadResponseLog::class, 2);
-})->group('live', 'users');
+})->group('api', 'users');
 
 it('creates a user', function () {
     $firstname = Str::orderedUuid()->toString();
@@ -78,7 +78,7 @@ it('creates a user', function () {
     $this->assertSame($lastname, $user->last_name);
     $this->assertStringEndsWith($email, $user->email);
     Event::assertDispatched(ZammadResponseLog::class, 1);
-})->group('live', 'users');
+})->group('api', 'users');
 
 it('updates a user', function () {
     $users = (new Zammad)->user()->list();
@@ -98,14 +98,14 @@ it('updates a user', function () {
 
     expect($firstname)->toEqual($updatedUser->first_name);
     expect($lastname)->toEqual($updatedUser->last_name);
-})->group('live', 'users');
+})->group('api', 'users');
 
 it('searches or creates a user', function () {
     $email = Str::orderedUuid()->toString().'@codebar.ch';
     $user = (new Zammad)->user()->searchOrCreateByEmail($email);
     $this->assertSame($email, $user->email);
     Event::assertDispatched(ZammadResponseLog::class, 2);
-})->group('live', 'users');
+})->group('api', 'users');
 
 it('deletes a user', function () {
     $email = Str::orderedUuid()->toString().'@codebar.ch';
@@ -114,7 +114,7 @@ it('deletes a user', function () {
     Event::assertDispatched(ZammadResponseLog::class, 2);
     (new Zammad)->user()->delete($user->id);
     Event::assertDispatched(ZammadResponseLog::class, 3);
-})->group('live', 'users')->skip('not possible via api');
+})->group('api', 'users')->skip('not possible via api');
 
 it('show current user expanded', function () {
     $user = (new Zammad)->user()->me();
@@ -126,7 +126,7 @@ it('show current user expanded', function () {
     $this->assertSame($user->id, $userExpand->id);
     $this->assertNull($user->expanded);
     $this->assertNotNull($userExpand->expanded);
-})->group('live', 'users', 'expand');
+})->group('api', 'users', 'expand');
 
 it('show user expanded', function () {
     $users = (new Zammad)->user()->list();
@@ -142,7 +142,7 @@ it('show user expanded', function () {
     $this->assertSame($user->id, $userExpand->id);
     $this->assertNull($user->expanded);
     $this->assertNotNull($userExpand->expanded);
-})->group('live', 'users', 'expand');
+})->group('api', 'users', 'expand');
 
 it('paginates user list', function () {
     $users = (new Zammad)->user()->paginate(1, 2)->list();
@@ -150,7 +150,7 @@ it('paginates user list', function () {
 
     $this->assertNotSame($users, $usersTwo);
 
-})->group('live', 'users', 'paginate');
+})->group('api', 'users', 'paginate');
 
 it('paginates user list with page and perPage methods', function () {
     $users = (new Zammad)->user()->page(1)->perPage(2)->list();
@@ -158,7 +158,7 @@ it('paginates user list with page and perPage methods', function () {
 
     $this->assertNotSame($users, $usersTwo);
 
-})->group('live', 'users', 'paginate');
+})->group('api', 'users', 'paginate');
 
 it('limits user list with limit method', function () {
     $users = (new Zammad)->user()->limit()->search('info');
@@ -170,4 +170,4 @@ it('limits user list with limit method', function () {
     $users = (new Zammad)->user()->limit(10)->search('info');
 
     expect(count($users))->toBeLessThanOrEqual(10);
-})->group('live', 'users', 'limit');
+})->group('api', 'users', 'limit');

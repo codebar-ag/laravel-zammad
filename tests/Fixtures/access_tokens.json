@@ -1,0 +1,27 @@
+{
+    "tokens": [
+        {
+            "id": 7,
+            "name": "ci",
+            "preferences": {
+                "permission": [
+                    "admin"
+                ]
+            },
+            "last_used_at": null,
+            "expires_at": null,
+            "created_at": "2026-03-01T08:00:00.000Z"
+        }
+    ],
+    "permissions": [
+        {
+            "id": 1,
+            "name": "admin",
+            "note": "Admin Interface",
+            "preferences": {},
+            "active": true,
+            "created_at": "2026-01-12T09:00:00.000Z",
+            "updated_at": "2026-01-12T09:00:00.000Z"
+        }
+    ]
+}
