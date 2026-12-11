@@ -1,7 +1,7 @@
 name: run-live-tests
 
 # `composer test-live` runs the 'api' group against a real Zammad instance and creates or deletes data there.
-# One run per PHP version, one after the other, never on forks, never a required check; skips when the secrets are absent.
+# One run per PHP version, one after the other, never on forks, never a required check; skips when the secrets are absent or the instance does not answer.
 on:
   push:
     branches: [ main ]
@@ -26,16 +26,27 @@ jobs:
     name: Live - P${{ matrix.php }} - L13.* - prefer-stable
 
     steps:
-      - name: Check secrets
+      - name: Check secrets and instance
         id: secrets
         env:
           ZAMMAD_URL: ${{ secrets.ZAMMAD_URL }}
           ZAMMAD_TOKEN: ${{ secrets.ZAMMAD_TOKEN }}
         run: |
-          if [ -n "$ZAMMAD_URL" ] && [ -n "$ZAMMAD_TOKEN" ]; then
+          if [ -z "$ZAMMAD_URL" ] || [ -z "$ZAMMAD_TOKEN" ]; then
+            echo "::notice::ZAMMAD_URL or ZAMMAD_TOKEN is not set, skipping the live tests."
+            echo "available=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          # The instance has to answer with the token before the suite runs: a dead instance
+          # or an expired token fails every test and says nothing about the package.
+          status=$(curl --silent --output /dev/null --write-out '%{http_code}' --max-time 20 \
+            --header "Authorization: Bearer ${ZAMMAD_TOKEN}" "${ZAMMAD_URL%/}/api/v1/users/me" || true)
+
+          if [ "$status" = "200" ]; then
             echo "available=true" >> "$GITHUB_OUTPUT"
           else
-            echo "::notice::ZAMMAD_URL or ZAMMAD_TOKEN is not set, skipping the live tests."
+            echo "::warning::The Zammad test instance answered HTTP ${status:-000} on /api/v1/users/me, skipping the live tests. Update the ZAMMAD_URL and ZAMMAD_TOKEN secrets."
             echo "available=false" >> "$GITHUB_OUTPUT"
           fi
 
