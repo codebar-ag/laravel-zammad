@@ -1,6 +1,6 @@
 name: run-live-tests
 
-# The 'live' group calls a real Zammad instance and creates or deletes data there.
+# `composer test-live` runs the 'api' group against a real Zammad instance and creates or deletes data there.
 # One run per PHP version, one after the other, never on forks, never a required check; skips when the secrets are absent.
 on:
   push:

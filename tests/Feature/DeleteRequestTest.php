@@ -10,6 +10,8 @@ use Saloon\Http\Faking\MockClient;
 use Saloon\Http\Faking\MockResponse;
 
 beforeEach(function () {
+    // These tests register their own responses: drop the suite-wide FakeZammad first.
+    MockClient::destroyGlobal();
     Config::preventStrayRequests();
 
     config([

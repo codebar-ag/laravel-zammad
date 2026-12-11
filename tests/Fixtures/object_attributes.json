@@ -1,0 +1,56 @@
+[
+    {
+        "id": 51,
+        "name": "house",
+        "display": "House",
+        "data_type": "integer",
+        "position": 1550,
+        "data_option": {
+            "default": null,
+            "min": 0,
+            "max": 999999999,
+            "null": true
+        },
+        "data_option_new": {},
+        "editable": true,
+        "active": true,
+        "screens": {},
+        "to_create": false,
+        "to_migrate": false,
+        "to_delete": false,
+        "to_config": false,
+        "created_by_id": 3,
+        "updated_by_id": 3,
+        "created_at": "2026-02-01T10:00:00.000Z",
+        "updated_at": "2026-02-01T10:00:00.000Z",
+        "object": "Ticket"
+    },
+    {
+        "id": 52,
+        "name": "category",
+        "display": "Category",
+        "data_type": "select",
+        "position": 1560,
+        "data_option": {
+            "options": {
+                "bug": "Bug",
+                "question": "Question"
+            },
+            "default": "question",
+            "null": true
+        },
+        "data_option_new": {},
+        "editable": true,
+        "active": true,
+        "screens": {},
+        "to_create": false,
+        "to_migrate": false,
+        "to_delete": false,
+        "to_config": false,
+        "created_by_id": 3,
+        "updated_by_id": 3,
+        "created_at": "2026-02-01T10:00:00.000Z",
+        "updated_at": "2026-02-01T10:00:00.000Z",
+        "object": "Ticket"
+    }
+]

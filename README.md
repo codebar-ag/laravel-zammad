@@ -614,13 +614,16 @@ return [
 
 ## 🚧 Testing
 
-Run the default test suite. It works offline and never calls a Zammad instance:
+Run the default test suite. It works offline and never calls a Zammad instance: the tests in the
+`api` group talk to an in-memory fake (`tests/Support/FakeZammad.php`) that answers from the
+hand-written fixtures in `tests/Fixtures`.
 
 ```bash
 composer test
 ```
 
-The tests in the `live` group call a real Zammad instance and create or delete data there.
+The same `api` tests can run against a real Zammad instance, where they create or delete data.
+The ids they use (ticket 32, comments 66, 111 and 342, attachment 42) must exist there.
 Copy your own phpunit.xml-file and point it at a test instance:
 
 ```bash
@@ -632,7 +635,7 @@ cp phpunit.xml.dist phpunit.xml
 <env name="ZAMMAD_TOKEN" value="token"/>
 ```
 
-Then run the live group on purpose:
+Then run them live on purpose (sets `ZAMMAD_LIVE_TESTS=true`):
 
 ```bash
 composer test-live
